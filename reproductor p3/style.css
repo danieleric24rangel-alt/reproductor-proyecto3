@@ -1,0 +1,92 @@
+body{
+    background: linear-gradient( 90deg, #4f0200, #ce3d01 );
+    display:  grid;
+    justify-items: normal;
+    
+   
+      
+}
+
+ul{
+    margin: 90px 20px 50px 50px;
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+}
+
+.play{
+    position: relative;
+    z-index: 10;
+    cursor: pointer;
+     transform: translateY(-50% );
+     transform: translateX(400%);
+}
+
+img{
+    border-radius: 100px;
+    transform:t;
+    margin:100px auto;
+
+}
+
+.carousel{
+    width: 100%;
+    display: flex;
+    gap: 1em;
+    margin: 3px auto;
+ }
+ .play{
+    height: 29px;
+    width: 50px;
+    color: #face91;
+    background-color: #f86903;
+     transform: translateX(200%);
+     
+ }
+
+.paneldecontrol{
+    
+    content: '';
+ 
+    bottom: 0;
+    right: 60%;
+    left: 90%;
+    transform: translateX(-150%);
+    width:40%;
+    height: 69%;
+    border:solid #face91;
+    border-radius: 50px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+
+#play-pause{
+
+background-color: #f86903;
+color: #face91;
+cursor: pointer;
+}
+#siguiente{
+    background-color: #f86903;
+    color: #face91;
+    cursor: pointer;
+}
+#anterior{
+    background-color: #f86903;
+    color: #face91;
+    cursor: pointer;
+}
+
+*{
+    font-family: 'Pirata One';
+    color: #face91;
+   
+}
+ 
+.titulo{
+    display: flex;
+    justify-content: center;
+}
+
