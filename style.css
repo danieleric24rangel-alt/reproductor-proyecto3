@@ -1,0 +1,117 @@
+body {
+    background: linear-gradient(90deg, #4f0200, #ce3d01);
+    display: grid;
+    justify-items: normal;
+    cursor: url("imagenes/cursor.png"), auto;
+}
+
+ul {
+    margin: 90px 20px 50px 50px;
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+}
+
+img {
+    border-radius: 100px;
+    margin: 10px auto;
+}
+
+
+
+* {
+    font-family: 'Pirata One';
+    color: #face91;
+}
+
+header {
+    display: grid;
+    justify-items: center;
+    
+}
+
+p {
+    color: #face91;
+}
+
+h1 {
+    font-size: 50px;
+}
+
+#play-pause, #anterior, #siguiente {
+    background-color: #f86903;
+    color: #face91;            /* Tu color de letra claro */
+    border: 2px solid #face91; /* Un borde elegante que combina con la letra */
+    border-radius: 8px;        /* Bordes redondeados */
+    font-weight: bold;
+    font-size: 1.1rem;         /* Hace que los iconos se vean un poco más grandes */
+    transition: all 0.3s ease; /* Hace que los cambios de color sean suaves */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3); /* Una pequeña sombra para dar profundidad */
+}
+
+#play-pause:hover, #siguiente:hover, #anterior:hover {
+    background-color: #face91; /* Invertimos el color de fondo */
+    color: #4f0200;            /* El texto se vuelve oscuro como tu fondo */
+    box-shadow: 0px 0px 12px #f86903;
+}
+
+.canciones li {
+    background-color: rgba(79, 2, 0, 0.4); 
+    padding: 15px;
+    border-radius: 20px;
+    transition: all 0.3s ease; 
+    cursor: url("./imagenes/cursor.png"), auto; 
+    text-align: center;
+}
+
+/* El efecto HOVER: Cuando pasas el mouse por encima de la tarjeta */
+.canciones li:hover {
+    transform: translateY(-5px); /* Se eleva un poquito */
+    box-shadow: 0px 0px 20px #f86903; /* Tu sombreado naranja brillante */
+    background-color: rgba(250, 206, 145, 0.1); /* Se aclara un poquito el fondo */
+}
+
+.paneldecontrol {
+    position: fixed;   /* <- Esto hace que se quede quieto */
+    bottom: 20px;      /* Separación de 20px desde la parte inferior de la pantalla */
+    left: 50%;         /* Lo movemos al centro... */
+    transform: translateX(-50%); /* ...y con esto lo centramos perfectamente */
+    width: 80%;        /* Le damos un ancho para que no se encoja */
+    max-width: 800px;  /* Un ancho máximo para que no se vea gigante */
+    z-index: 1000;     /* Nos aseguramos de que flote por encima de las fotos */
+    background-color: rgba(79, 2, 0, 0.95); /* Fondo sólido/opaco */
+    padding: 15px;
+    height: auto;      /* Adaptado al contenido */
+    border: solid #face91;
+    border-radius: 50px;
+    display: flex;
+    justify-content: space-around; 
+    align-items: center; /* Centra los elementos verticalmente */
+}
+
+.contenedor-busqueda {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+#buscador {
+    width: 50%;
+    max-width: 400px;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    background-color: rgba(79, 2, 0, 0.8);
+    border: 2px solid #face91;
+    border-radius: 25px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#buscador::placeholder {
+    color: rgba(250, 206, 145, 0.6);
+}
+
+#buscador:focus {
+    box-shadow: 0px 0px 15px #f86903;
+    background-color: rgba(79, 2, 0, 0.95);
+}

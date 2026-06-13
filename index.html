@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>skeleton music</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+</head>
+<body>    
+    <header> 
+        <div class="contenedor-busqueda">
+            <input type="text" id="buscador" placeholder="Buscar canción o artista...">
+        </div>
+        <h1>
+            <img src="./imagenes/logo3.png"> skeleton music <img src="./imagenes/logo3.png" alt="">
+        </h1> 
+        <h1>canciones del momento</h1> 
+    </header>
+
+    <ul class="canciones">
+        <li class="michael" data-index="0" data-src="./music/Smooth-Criminal.mp3"> 
+            <img src="imagenes/img1.jpg" width="200px" height="200px"> 
+            <h3>smooth criminal</h3> 
+            <p>by michael Jackson</p> 
+        </li> 
+        <li class="king" data-index="1" data-src="./music/Bamboleo.mp3"> 
+            <img src="imagenes/img2.png" width="200px" height="200px"> 
+            <h3>Bamboleo</h3>
+            <p>by gipsy king</p> 
+        </li>
+        <li class="gorila" data-index="2" data-src="./music/cracker-island.mp3">
+            <img src="imagenes/img3.png" width="200px" height="200px"> 
+            <h3>cracker island</h3> 
+            <p>by gorillaz</p>
+        </li>
+        <li class="rawa" data-index="3" data-src="./music/dame-un-break.mp3">
+            <img src="imagenes/img4.jpg" width="200px" height="200px">
+            <h3>dame un break</h3>
+            <p>by rawayana</p>
+        </li> 
+        <li class="nuts" data-index="4" data-src="./music/otonoke.mp3"> 
+            <img src="imagenes/img5.png" width="200px" height="200px"> 
+            <h3>otonoke</h3>
+            <p>by creepy nuts</p>
+        </li> 
+    </ul>
+
+    <main>
+        <audio id="audio-real"></audio>
+        <div class="paneldecontrol">
+            <div id="info-cancion">selecciona una cancion</div> 
+            <button id="play-pause">▶</button>
+            <button id="anterior">⇤</button>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+            <button id="siguiente">⇥</button> 
+            
+            <div class="barrap">
+                <input type="range" id="progreso" min="0" max="100" value="0">
+                <span id="tiempo">0:00</span>
+                <span id="duracion">4:00</span>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
