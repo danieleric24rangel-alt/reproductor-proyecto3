@@ -1,8 +1,9 @@
 body {
-    background: linear-gradient(90deg, #4f0200, #ce3d01);
+    background: linear-gradient(#4f0200, #ce3d01);
     display: grid;
     justify-items: normal;
     cursor: url("imagenes/cursor.png"), auto;
+    
 }
 
 ul {
@@ -13,11 +14,8 @@ ul {
 }
 
 img {
-    border-radius: 100px;
-    margin: 10px auto;
+    border-radius: 100%;
 }
-
-
 
 * {
     font-family: 'Pirata One';
@@ -27,18 +25,13 @@ img {
 header {
     display: grid;
     justify-items: center;
-    
-}
-
-p {
-    color: #face91;
 }
 
 h1 {
     font-size: 50px;
 }
 
-#play-pause, #anterior, #siguiente {
+#play-pause, #anterior, #siguiente, #ramdon {
     background-color: #f86903;
     color: #face91;            /* Tu color de letra claro */
     border: 2px solid #face91; /* Un borde elegante que combina con la letra */
@@ -49,7 +42,7 @@ h1 {
     box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3); /* Una pequeña sombra para dar profundidad */
 }
 
-#play-pause:hover, #siguiente:hover, #anterior:hover {
+#play-pause:hover, #siguiente:hover, #anterior:hover, #ramdon:hover {
     background-color: #face91; /* Invertimos el color de fondo */
     color: #4f0200;            /* El texto se vuelve oscuro como tu fondo */
     box-shadow: 0px 0px 12px #f86903;
@@ -88,13 +81,26 @@ h1 {
     justify-content: space-around; 
     align-items: center; /* Centra los elementos verticalmente */
 }
-
 .contenedor-busqueda {
     display: flex;
     justify-content: center;
-    margin: 20px 0;
+    
+    /* 1. Cambiamos margin por padding para evitar espacios en blanco al hacer scroll */
+    padding: 20px 0; 
+    
+    /* 2. La magia: lo hacemos pegajoso (sticky) */
+    position: sticky; 
+    top: 0; /* Le decimos que se pegue justo en el tope (0px) de la pantalla */
+    
+    /* 3. Evitamos que otras cosas lo tapen */
+    z-index: 3000; 
+    
+    /* 4. Le ponemos un fondo para que las canciones no se mezclen con la barra al subir */
+    background-color: rgba(79, 2, 0, 0.95); /* Usa el rojo oscuro de tu paleta */
+    
+    /* 5. Aseguramos que abarque toda la pantalla de lado a lado */
+    width: 100%; 
 }
-
 #buscador {
     width: 50%;
     max-width: 400px;
@@ -114,4 +120,312 @@ h1 {
 #buscador:focus {
     box-shadow: 0px 0px 15px #f86903;
     background-color: rgba(79, 2, 0, 0.95);
+}
+
+/* Contenedor principal del menú */
+/* Contenedor principal del menú */
+.menu-playlists {
+    position: fixed; /* Se mantiene fijo en la pantalla */
+    
+    /* 1. Lo bajamos para que no choque con la barra de búsqueda */
+    top: 95px; 
+    
+    left: -250px; 
+    width: 280px;
+    background-color: rgba(79, 2, 0, 0.98);
+    border: 2px solid #face91;
+    border-radius: 0 20px 20px 0;
+    
+    /* 2. Le subimos el nivel para que nada lo tape (excepto el buscador) */
+    z-index: 2900; 
+    
+    transition: left 0.4s ease;
+    box-shadow: 5px 0px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* El botón que sobresale para abrir el menú */
+.btn-toggle {
+    position: absolute;
+    right: -115px;
+    top: 10px;
+    background-color: #f86903;
+    border: 2px solid #face91;
+    border-radius: 0 10px 10px 0;
+    padding: 8px 12px;
+    cursor: url("./imagenes/cursor.png"), auto;
+    font-weight: bold;
+}
+
+/* Cuando pasas el mouse por encima de la zona, el menú sale */
+.menu-playlists:hover {
+    left: 0;
+}
+
+/* Interior del menú */
+.contenido-menu {
+    padding: 20px;
+}
+
+.contenido-menu h3 {
+    margin-top: 0;
+    font-size: 24px;
+    text-align: center;
+}
+
+.crear-playlist {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.crear-playlist input {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid #face91;
+    border-radius: 5px;
+    padding: 5px;
+    width: 70%;
+}
+
+.crear-playlist button, .btn-accion {
+    background-color: #f86903;
+    border: 1px solid #face91;
+    border-radius: 5px;
+    cursor: url("./imagenes/cursor.png"), auto;
+}
+
+/* Lista de playlists dentro del menú */
+#listaDePlaylists {
+    display: block; /* Rompe el flex general de tu archivo original */
+    margin: 10px 0;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+#listaDePlaylists li {
+    background: rgba(250, 206, 145, 0.1);
+    margin-bottom: 8px;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: url("./imagenes/cursor.png"), auto;
+    text-align: left;
+    transition: background 0.2s;
+}
+
+#listaDePlaylists li:hover, #listaDePlaylists li.activa {
+    background: #f86903;
+    color: #4f0200;
+}
+
+/* Contenedor del selector dentro de la tarjeta */
+.añadir-a-playlist {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(250, 206, 145, 0.3);
+}
+
+/* Estilo del menú desplegable de cada canción */
+.select-playlist {
+    background-color: #f86903;
+    color: #4f0200;
+    font-family: 'Pirata One', sans-serif;
+    font-size: 1rem;
+    border: 2px solid #face91;
+    border-radius: 10px;
+    padding: 5px 10px;
+    cursor: url("./imagenes/cursor.png"), auto;
+    width: 90%;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.select-playlist:hover {
+    background-color: #face91;
+    color: #4f0200;
+    box-shadow: 0px 0px 10px #f86903;
+}
+
+.select-playlist option {
+    background-color: #4f0200;
+    color: #face91;
+}
+
+.ventana-class {
+    color: #ce3d01;
+}
+
+.confirmar {
+    background-color: #f86903;
+    color: #face91;            /* Tu color de letra claro */
+    border: 2px solid #face91; /* Un borde elegante que combina con la letra */
+    border-radius: 8px;        /* Bordes redondeados */
+    font-weight: bold;
+    font-size: 1.1rem;         /* Hace que los iconos se vean un poco más grandes */
+    transition: all 0.3s ease; /* Hace que los cambios de color sean suaves */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3); /* Una pequeña sombra para dar profundidad */
+}
+
+.confirmar:hover {
+    background-color: #face91; /* Invertimos el color de fondo */
+    color: #4f0200;            /* El texto se vuelve oscuro como tu fondo */
+    box-shadow: 0px 0px 12px #f86903;
+}
+
+.contenido {
+    background-color: #f86903;
+    color: #f86903;            /* Tu color de letra claro */
+    border: 2px solid #face91; /* Un borde elegante que combina con la letra */
+    border-radius: 8px;        /* Bordes redondeados */
+    font-weight: bold;
+    font-size: 1.1rem;         /* Hace que los iconos se vean un poco más grandes */
+    transition: all 0.3s ease; /* Hace que los cambios de color sean suaves */
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3); 
+}
+
+/* 1. Cambia el diseño de la caja de selección principal */
+.ventana-class .swal2-select {
+    background-color: #4f0200 !important; /* Fondo rojo oscuro de tu paleta */
+    color: #face91 !important;            /* Texto crema claro */
+    border: 2px solid #ce3d01 !important; /* Borde naranja a juego con el degradado */
+    font-family: 'Pirata One', sans-serif;
+    font-size: 1.1rem;
+}
+
+/* 2. Cambia el fondo y las letras de las opciones cuando se despliegan */
+.ventana-class .swal2-select option {
+    background-color: #4f0200;             /* Fondo oscuro para la lista */
+    color: #face91;                        /* Letras claras para que se lean bien */
+    font-family: 'Pirata One', sans-serif;
+}
+
+.icono-class {
+    color: #ce3d01;
+    background: #ce3d01;
+}
+
+/* --- ESTILOS DE LA SECCIÓN ÁLBUMES --- */
+.contenedor-albunes {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 20px 50px;
+    margin-bottom: 120px; /* Espacio para el reproductor inferior */
+}
+
+.galeria-albunes {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 20px;
+    width: 65%; 
+}
+
+/* --- EFECTO HOVER AUTOMÁTICO --- */
+.album-card {
+    position: relative; 
+    width: 200px;
+    height: 200px;
+    border-radius: 100%; 
+    overflow: hidden; 
+    cursor: url("imagenes/cursor.png"), auto;
+    border: 3px solid #f86903;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.album-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.album-info {
+    position: absolute;
+    bottom: -50px; /* Oculto abajo */
+    left: 0;
+    width: 100%;
+    background-color: rgba(79, 2, 0, 0.85); 
+    text-align: center;
+    padding: 10px 0;
+    transition: bottom 0.3s ease; 
+    font-size: 1.5rem;
+}
+
+.album-card:hover {
+    transform: scale(1.05); 
+    box-shadow: 0px 0px 20px #f86903;
+}
+
+.album-card:hover .album-info {
+    bottom: 0; /* Sube con el hover */
+}
+
+/* --- PANEL LATERAL --- */
+.panel-lateral {
+    position: fixed;
+    top: 0;
+    right: -400px; 
+    width: 350px;
+    height: 100vh; 
+    background-color: rgba(79, 2, 0, 0.98);
+    border-left: 2px solid #face91;
+    z-index: 2000;
+    transition: right 0.4s ease; 
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: -5px 0px 15px rgba(0, 0, 0, 0.5);
+}
+
+.panel-lateral.abierto {
+    right: 0; 
+}
+
+#lista-canciones-artista {
+    display: flex;
+    flex-direction: column; 
+    margin: 20px 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Estructura tipo tarjeta para las canciones del panel lateral */
+#lista-canciones-artista li {
+    display: flex;
+    flex-direction: column; /* Apila los elementos de arriba a abajo */
+    align-items: center;    /* Centra todo */
+    background-color: rgba(79, 2, 0, 0.4); 
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease; 
+    cursor: url("./imagenes/cursor.png"), auto; 
+    text-align: center;
+}
+
+/* Efecto hover idéntico al de las tarjetas principales */
+#lista-canciones-artista li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 0px 20px #f86903;
+    background-color: rgba(250, 206, 145, 0.1);
+}
+
+/* Estilo para el botón de cerrar el menú de canciones */
+.btn-toggle-cerrar {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: #f86903;
+    color: #face91;
+    border: 2px solid #face91;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: 'Pirata One', sans-serif;
+    font-size: 1rem;
+    cursor: url("./imagenes/cursor.png"), auto;
+    transition: all 0.3s ease;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.btn-toggle-cerrar:hover {
+    background-color: #face91;
+    color: #4f0200;
+    box-shadow: 0px 0px 12px #f86903;
 }
